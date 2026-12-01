@@ -1,0 +1,4 @@
+Raptor Lake-H sensor patch 1.0.0 for family 6/model 0xBA.
+Stock SMCProcessor 1.3.9, three-byte sensor-local generation override.
+Upstream: https://github.com/acidanthera/VirtualSMC
+No global CPUID, CPU topology or power-limit changes.
