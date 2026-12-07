@@ -5,7 +5,6 @@ on:
     paths:
       - 'Projects/ASUS/X1605VAAssistant/**'
       - '.github/workflows/x1605va-assistant.yml'
-      - 'install-assistant.sh'
   workflow_dispatch:
 permissions:
   contents: write
@@ -52,5 +51,5 @@ jobs:
             echo "Source release $tag already exists."
             exit 0
           fi
-          printf '%s\n' 'Build and install locally using the [one-command installer](https://github.com/samuelnotfound/Asus-X1605VA-Hackintosh/tree/main/Projects/ASUS/X1605VAAssistant/Downloads). The icon is built from source artwork. Adds a Screen Brightness slider for the built-in panel using XeShim.' > build/RELEASE-NOTES.md
+          printf '%s\n' 'Deprecated project, retained for existing installations. Build and installation instructions are in the [Assistant README](https://github.com/samuelnotfound/Asus-X1605VA-Hackintosh-Tahoe/tree/main/Projects/ASUS/X1605VAAssistant). The app, kext and ACPI payload are built and verified from source.' > build/RELEASE-NOTES.md
           gh release create "$tag" --prerelease --target "$GITHUB_SHA" --title "X1605VA Assistant $version" --notes-file build/RELEASE-NOTES.md

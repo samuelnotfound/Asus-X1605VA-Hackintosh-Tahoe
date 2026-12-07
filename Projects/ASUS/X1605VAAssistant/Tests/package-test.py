@@ -1,4 +1,4 @@
-"""Validate the names OpenCore and the app will actually load after the rename."""
+"""Validate the standalone app, kext and ACPI payload produced by build.sh."""
 import plistlib
 from pathlib import Path
 root = Path(__file__).resolve().parents[1]
@@ -26,19 +26,6 @@ assert aml[:4] == b'SSDT' and int.from_bytes(aml[4:8], 'little') == len(aml) and
 for name in (b'BKOS', b'F9LR', b'FNHK', b'_Q16', b'_Q18', b'TTPD'):
     assert name in aml, name
 assert (build / 'EFI' / (table + '.dsl')).read_bytes() == (root / 'ACPI' / (table + '.dsl')).read_bytes()
-repo_oc = root.parents[2] / 'EFI/OC'
-old_tables = {
-    'SSDT-ASUS-KEYS.aml', 'SSDT-ASUS-F9-LED.aml',
-    'SSDT-ASUS-MIC-RELAY.aml', 'SSDT-X1605VA-F12.aml',
-}
-for profile in ('mediatek', 'realtek'):
-    config = plistlib.loads((repo_oc / f'config-{profile}.plist').read_bytes())
-    entries = config['ACPI']['Add']
-    paths = [entry['Path'] for entry in entries]
-    assert not old_tables.intersection(paths), profile
-    assert paths.count(table + '.aml') == 1, profile
-    assert table + '.aml' in [entry['Path'] for entry in entries if entry['Enabled']], profile
-    for entry in entries:
-        if entry['Enabled']:
-            assert (repo_oc / 'ACPI' / entry['Path']).is_file(), (profile, entry['Path'])
-print('Bundle executables, versions, combined ACPI payload and both OpenCore profiles passed.')
+# The deprecated Assistant is a standalone payload. The repository EFI now uses
+# ASUS Control/AsusSMC and is not an Assistant installation fixture.
+print('Bundle executables, versions and combined ACPI payload passed.')
