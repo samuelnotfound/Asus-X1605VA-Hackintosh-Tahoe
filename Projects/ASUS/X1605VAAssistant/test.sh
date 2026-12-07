@@ -9,7 +9,7 @@ build/tests/login-job-test
 xcrun clang -fblocks -Wall -Wextra -Werror -Wno-unused-parameter Tests/key-access-test.c -framework ApplicationServices -framework IOKit -framework CoreAudio -framework CoreFoundation -framework Carbon -o build/tests/key-access-test
 build/tests/key-access-test
 xcrun clang -fobjc-arc -Wall -Wextra -Werror Tests/menu-test.m -framework Cocoa -framework QuartzCore -framework CoreImage -framework IOKit -o build/tests/menu-test
-build/tests/menu-test
+python3 Tests/run-menu-test.py
 xcrun clang++ -std=c++14 -Wall -Wextra -Werror Tests/trackpad-test.cpp -o build/tests/trackpad-test
 build/tests/trackpad-test
 python3 Tests/uninstall-test.py

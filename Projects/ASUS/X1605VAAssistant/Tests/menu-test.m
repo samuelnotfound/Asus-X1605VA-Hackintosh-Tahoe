@@ -38,7 +38,12 @@ bool AsusKeyboardSet(int p,int *q){++writes;confirmed=p;*q=p;keyboardState=p;ret
 static void testMenuClicked(void){[menuController menuWillOpen:statusItem.menu];}
 static void runMode(NSString *mode,double seconds){NSDate*d=[NSDate dateWithTimeIntervalSinceNow:seconds];while(d.timeIntervalSinceNow>0)[NSRunLoop.currentRunLoop runMode:mode beforeDate:d];}
 int main(void){@autoreleasepool{
- [NSApplication sharedApplication];startMenu();AsusMenuSetPermissions(false,false);
+ setvbuf(stdout,NULL,_IONBF,0);
+ puts("Menu test: initializing AppKit");
+ [NSApplication sharedApplication];
+ puts("Menu test: constructing controls");
+ startMenu();AsusMenuSetPermissions(false,false);
+ puts("Menu test: permissions and feedback");
  assert(popupCount==0&&!menuOpening&&[accessibilityItem.title containsString:@"Not Granted"]&&!accessibilityHintItem.hidden);
  assert(!microphoneSwitch.enabled&&!menuKeyboardSlider.enabled&&!accessibilityItem.hidden&&!accessibilityHintItem.hidden);
  AccessibilityDragIcon *permissionIcon=(AccessibilityDragIcon *)accessibilityHintItem.view.subviews.firstObject;
@@ -86,6 +91,7 @@ int main(void){@autoreleasepool{
  runMode(NSEventTrackingRunLoopMode,0.30);assert(lastTouchpad==1&&lastKeyboard==67&&trackpadSwitch.state==NSControlStateValueOn);
  assert(feedbackKind==FeedbackTrackpad&&feedbackEnabled);
  menuVisible=false;[hardwarePollTimer invalidate];runMode(NSEventTrackingRunLoopMode,1.25);
+ puts("Menu test: window and menu callbacks");
  NSWindow *window=[[NSWindow alloc]initWithContentRect:NSMakeRect(0,0,36,24) styleMask:0 backing:NSBackingStoreBuffered defer:NO];window.contentView=statusItem.button;
  AsusMenuOpen();AsusMenuOpen();runMode(NSDefaultRunLoopMode,0.03);assert(popupCount==1&&menuVisible);
  AsusMenuToggle();[menuController menuDidClose:statusItem.menu];assert(!menuVisible);
@@ -119,6 +125,7 @@ int main(void){@autoreleasepool{
  assert([newerReleaseVersion(releases,@"0.9.10") isEqualToString:@"0.9.11"]);
  assert(!newerReleaseVersion(releases,@"0.9.11")&&!newerReleaseVersion(@{},@"0.9.10"));
  // The brightest backlight symbol is a full-opacity white, non-template image.
+ puts("Menu test: rendered backlight pixels");
  NSImage *bright=feedbackImage(FeedbackKeyboard,true,100);assert(!bright.template);
  NSBitmapImageRep *pixels=[NSBitmapImageRep imageRepWithData:bright.TIFFRepresentation];BOOL white=NO;
  for(NSInteger y=0;y<pixels.pixelsHigh;y++)for(NSInteger x=0;x<pixels.pixelsWide;x++){
