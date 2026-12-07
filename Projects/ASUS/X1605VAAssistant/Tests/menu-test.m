@@ -1,5 +1,14 @@
 #import <Cocoa/Cocoa.h>
+#import <objc/runtime.h>
 #include <assert.h>
+static NSString *requestedIconPath;
+// IconServices can wait indefinitely for XPC on a headless runner. This test
+// checks the app URL and controls; use a local image for that external service.
+static NSImage *testIconForFile(id workspace, SEL selector, NSString *path) {
+ (void)workspace; (void)selector;
+ requestedIconPath=[path copy];
+ return [[NSImage alloc]initWithSize:NSMakeSize(40,40)];
+}
 static int popupCount;
 static void testMenuClicked(void);
 @interface TestButton : NSButton
@@ -41,6 +50,9 @@ int main(void){@autoreleasepool{
  setvbuf(stdout,NULL,_IONBF,0);
  puts("Menu test: initializing AppKit");
  [NSApplication sharedApplication];
+ Method iconMethod=class_getInstanceMethod(NSWorkspace.class,@selector(iconForFile:));
+ assert(iconMethod);
+ IMP originalIcon=method_setImplementation(iconMethod,(IMP)testIconForFile);
  puts("Menu test: constructing controls");
  startMenu();AsusMenuSetPermissions(false,false);
  puts("Menu test: permissions and feedback");
@@ -49,6 +61,7 @@ int main(void){@autoreleasepool{
  AccessibilityDragIcon *permissionIcon=(AccessibilityDragIcon *)accessibilityHintItem.view.subviews.firstObject;
  assert([permissionIcon isKindOfClass:AccessibilityDragIcon.class]&&permissionIcon.appURL.isFileURL);
  assert([permissionIcon.appURL isEqual:NSBundle.mainBundle.bundleURL]);
+ assert([requestedIconPath isEqual:permissionIcon.appURL.path]&&permissionIcon.image);
  assert([microphoneSwitch isKindOfClass:NSSwitch.class]&&[menuKeyboardSlider.cell isKindOfClass:NSSliderCell.class]);
  assert([statusItem.menu indexOfItemWithTitle:@"Key Mappings"]<0);
  assert([statusItem.menu indexOfItemWithTitle:@"Input Monitoring: Not Granted…"]<0);
@@ -134,5 +147,6 @@ int main(void){@autoreleasepool{
  }
  assert(white);
  [sliderCommitTimer invalidate];[feedbackTimer invalidate];[trackpadConfirmTimer invalidate];
+ method_setImplementation(iconMethod,originalIcon);
  puts("Native controls, individual permission status, inline confirmations, keyboard-only feedback and full-white backlight passed.");
 }return 0;}

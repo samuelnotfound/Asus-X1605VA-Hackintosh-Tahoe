@@ -16,7 +16,7 @@ except subprocess.TimeoutExpired:
                         'build/tests/menu-test-stall.txt'], timeout=15, check=False)
         sample = Path('build/tests/menu-test-stall.txt')
         if sample.exists():
-            print(sample.read_text(), flush=True)
+            print(sample.read_text().split('Binary Images:', 1)[0], flush=True)
     finally:
         os.killpg(process.pid, signal.SIGKILL)
         process.wait()
