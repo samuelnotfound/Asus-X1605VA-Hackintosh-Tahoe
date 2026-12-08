@@ -18,7 +18,7 @@ For the **i5-13500H and i9-13900H** variants. ASUS Control currently targets **B
 | --- | --- |
 | CPU, audio, microphone, touchpad, webcam, USB | Working |
 | Intel Iris Xe graphics | Install [WhateverXe Graphics](https://github.com/b00t0x/WhateverXe-Graphics/releases/tag/v0.4.6) 0.4.6, and stay on WhateverXe.kext 0.8.7.|
-| Sleep, HDMI | Untested |
+| Sleep, HDMI, Airdrop | Not working |
 | MT7902 Wi-Fi, Bluetooth | Working (unstable). [Wi-Fi](https://github.com/jacksproject/MT7902-WiFi-Kext/actions/runs/45699785034) and [Bluetooth](https://github.com/jigyanshu-codes/SimpleMtkBtFw/releases/tag/v1.1.1) drivers. |
 | Fingerprint reader | Unsupported |
 
