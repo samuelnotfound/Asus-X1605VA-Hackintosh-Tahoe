@@ -466,18 +466,10 @@ index 0000000..5c888d9
 +	LOG("EC filter: %s", h);
 +}
 diff --git a/S0ixStandby/S0ixStandby.cpp b/S0ixStandby/S0ixStandby.cpp
-index fdb4f21..ae91114 100644
+index fdb4f21..34112b2 100644
 --- a/S0ixStandby/S0ixStandby.cpp
 +++ b/S0ixStandby/S0ixStandby.cpp
-@@ -85,6 +85,7 @@ static inline void snAdd(size_t &n, size_t cap, int r)
- #include <architecture/i386/pio.h>
- #include <stdarg.h>
- #include <libkern/libkern.h>
-+#include <libkern/OSAtomic.h>
- 
- OSDefineMetaClassAndStructors(S0ixStandby, IOService)
- 
-@@ -518,6 +519,7 @@ bool S0ixStandby::start(IOService *provider)
+@@ -518,6 +518,7 @@ bool S0ixStandby::start(IOService *provider)
  	// after start() succeeds (IOService.cpp, IOInstallServiceSleepPlatformActions).
  	setProperty("IOPlatformSleepAction", (unsigned long long)kActionPriority, 32);
  	setProperty("IOPlatformWakeAction", (unsigned long long)kActionPriority, 32);
@@ -485,7 +477,7 @@ index fdb4f21..ae91114 100644
  	setupLtrIgnore();
  	if (cstateMask || (pmcDump && counterPage) || gatingPtr || pm1EnPort || gpe0StsPort || traceByte ||
  	    (pciDump && ltrPageOk())) {
-@@ -610,6 +612,8 @@ void S0ixStandby::free()
+@@ -610,6 +611,8 @@ void S0ixStandby::free()
  	hpetReg = nullptr;
  	OSSafeReleaseNULL(hpetMap);
  	OSSafeReleaseNULL(lps0);
@@ -494,7 +486,7 @@ index fdb4f21..ae91114 100644
  	OSSafeReleaseNULL(ipNames);
  	OSSafeReleaseNULL(ipIgnore);
  	gatingPtr = nullptr;
-@@ -1869,6 +1873,8 @@ IOReturn S0ixStandby::callPlatformFunction(const OSSymbol *functionName, bool wa
+@@ -1869,6 +1872,8 @@ IOReturn S0ixStandby::callPlatformFunction(const OSSymbol *functionName, bool wa
  		}
  		if (functionName->isEqualTo("IOPlatformActiveAction")) {
  			trace(kTraceActive);
@@ -503,7 +495,7 @@ index fdb4f21..ae91114 100644
  			// Right after the halt: the PMC's latched LPM status (latched at
  			// package C10 entry by default) shows the state during the sleep.
  			if (cstateMask && tscAtQuiesce) { readHalt(haltAtActive); tscAtActive = rdtsc(); haltValid = true; }
-@@ -2165,6 +2171,20 @@ void S0ixStandby::setupWakeInfo()
+@@ -2165,6 +2170,20 @@ void S0ixStandby::setupWakeInfo()
  	if (len >= 232 && f[220] == 1 && OSReadLittleInt64(f, 224))   // X_GPE0_BLK, SystemIO
  		gpe = OSReadLittleInt64(f, 224);
  	if (pm1 && pm1 < 0xFFFF) pm1StsPort = (uint16_t)pm1;
@@ -524,7 +516,7 @@ index fdb4f21..ae91114 100644
  	// PM1_EN is the second half of the PM1a event block (also set up by
  	// setupRtcBlock for -s0ixacnortc; the same port either way).
  	if (pm1 && f[88] >= 4 && pm1 + f[88] / 2 <= 0xFFFE && !pm1EnPort) pm1EnPort = (uint16_t)(pm1 + f[88] / 2);
-@@ -2181,6 +2201,9 @@ void S0ixStandby::setupWakeInfo()
+@@ -2181,6 +2200,9 @@ void S0ixStandby::setupWakeInfo()
  		setProperty("Power button", pb);
  	}
  	pwrbtnWake = bootArg("-s0ixpwrbtnwake");
@@ -534,7 +526,7 @@ index fdb4f21..ae91114 100644
  	if (gpe && gpe + gpeLen <= 0xFFFF && gpeLen >= 2 && !(gpeLen & 1)) {
  		gpe0StsPort = (uint16_t)gpe;
  		gpe0Half = gpeLen / 2;
-@@ -2196,6 +2219,72 @@ void S0ixStandby::setupWakeInfo()
+@@ -2196,6 +2218,72 @@ void S0ixStandby::setupWakeInfo()
  // The EC's GPE number: s0ixecgpe=N overrides; otherwise _GPE of the PNP0C09
  // device, searched in the ACPI plane (the EC nub isn't always registered yet,
  // or at all). An integer is a GPE0 bit; a package means a GPE block device.
@@ -592,12 +584,12 @@ index fdb4f21..ae91114 100644
 +	if (flags & (1ULL << 9)) return asusLidLast;
 +	++asusLidReads;
 +	asusLidLast = AsusLid::query(asusLidMailbox, []() {
-+		OSMemoryBarrier();
++		__atomic_thread_fence(__ATOMIC_SEQ_CST);
 +		outb(0xb2, 0x9c);
-+		OSMemoryBarrier();
++		__atomic_thread_fence(__ATOMIC_SEQ_CST);
 +		return true;
 +	});
-+	OSMemoryBarrier();
++	__atomic_thread_fence(__ATOMIC_SEQ_CST);
 +	if (asusLidLast == AsusLid::State::Closed) ++asusLidClosed;
 +	else if (asusLidLast == AsusLid::State::Open) ++asusLidOpen;
 +	else ++asusLidErrors;
@@ -607,7 +599,7 @@ index fdb4f21..ae91114 100644
  void S0ixStandby::findEcGpe()
  {
  	uint32_t forced = 0;
-@@ -2468,6 +2557,7 @@ void S0ixStandby::battTimerFired(OSObject *owner, IOTimerEventSource *sender)
+@@ -2468,6 +2556,7 @@ void S0ixStandby::battTimerFired(OSObject *owner, IOTimerEventSource *sender)
  			self->findEcGpe();
  			if (self->ecGpe != 0xFFFFFFFF) self->publishEcWake();
  		}
@@ -615,7 +607,7 @@ index fdb4f21..ae91114 100644
  		if (!self->wakeDevsDone && self->wakeDevTries < 10) {
  			self->wakeDevTries++;
  			self->publishWakeDevices();
-@@ -2554,6 +2644,7 @@ void S0ixStandby::onSleep()
+@@ -2554,6 +2643,7 @@ void S0ixStandby::onSleep()
  void S0ixStandby::onWake()
  {
  	trace(kTraceWakeStart);
