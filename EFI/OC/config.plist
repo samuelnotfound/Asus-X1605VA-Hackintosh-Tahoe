@@ -86,6 +86,30 @@
 				<key>Path</key>
 				<string>SSDT-F9LR.aml</string>
 			</dict>
+			<dict>
+				<key>Comment</key>
+				<string>Enable macOS Deep Idle</string>
+				<key>Enabled</key>
+				<true/>
+				<key>Path</key>
+				<string>SSDT-DEEPIDLE.aml</string>
+			</dict>
+			<dict>
+				<key>Comment</key>
+				<string>Lid wake via embedded-controller GPE 0x6E</string>
+				<key>Enabled</key>
+				<true/>
+				<key>Path</key>
+				<string>SSDT-X16LID.aml</string>
+			</dict>
+			<dict>
+				<key>Comment</key>
+				<string>Retain keyboard brightness across macOS Deep Idle</string>
+				<key>Enabled</key>
+				<true/>
+				<key>Path</key>
+				<string>SSDT-X16KB.aml</string>
+			</dict>
 		</array>
 		<key>Delete</key>
 		<array>
@@ -97,11 +121,15 @@
 				<key>Enabled</key>
 				<true/>
 				<key>OemTableId</key>
-				<data>VXNiQ1RhYmw=</data>
+				<data>
+				VXNiQ1RhYmw=
+				</data>
 				<key>TableLength</key>
 				<integer>0</integer>
 				<key>TableSignature</key>
-				<data>U1NEVA==</data>
+				<data>
+				U1NEVA==
+				</data>
 			</dict>
 			<dict>
 				<key>All</key>
@@ -111,11 +139,15 @@
 				<key>Enabled</key>
 				<true/>
 				<key>OemTableId</key>
-				<data>UG1heF9EZXY=</data>
+				<data>
+				UG1heF9EZXY=
+				</data>
 				<key>TableLength</key>
 				<integer>0</integer>
 				<key>TableSignature</key>
-				<data>U1NEVA==</data>
+				<data>
+				U1NEVA==
+				</data>
 			</dict>
 			<dict>
 				<key>All</key>
@@ -125,11 +157,15 @@
 				<key>Enabled</key>
 				<true/>
 				<key>OemTableId</key>
-				<data>eGhfYWRsTFA=</data>
+				<data>
+				eGhfYWRsTFA=
+				</data>
 				<key>TableLength</key>
 				<integer>0</integer>
 				<key>TableSignature</key>
-				<data>U1NEVA==</data>
+				<data>
+				U1NEVA==
+				</data>
 			</dict>
 		</array>
 		<key>Patch</key>
@@ -146,23 +182,76 @@
 				<key>Enabled</key>
 				<true/>
 				<key>Find</key>
-				<data>oEUZWxJQVTJDABBLGC8EX1NCX1BDMDBYSENJUkhVQqAVkpQBUFUyQ1uCC0hTMDEIX0FEUgGgF5KUCgJQVTJDW4IMSFMwMghfQURSCgKgF5KUCgNQVTJDW4IMSFMwMwhfQURSCgOgF5KUCgRQVTJDW4IMSFMwNAhfQURSCgSgF5KUCgVQVTJDW4IMSFMwNQhfQURSCgWgF5KUCgZQVTJDW4IMSFMwNghfQURSCgagF5KUCgdQVTJDW4IMSFMwNwhfQURSCgegF5KUCghQVTJDW4IMSFMwOAhfQURSCgigF5KUCglQVTJDW4IMSFMwOQhfQURSCgmgF5KUCgpQVTJDW4IMSFMxMAhfQURSCgqgF5KUCgtQVTJDW4IMSFMxMQhfQURSCgugF5KUCgxQVTJDW4IMSFMxMghfQURSCgygF5KUCg1QVTJDW4IMSFMxMwhfQURSCg2gF5KUCg5QVTJDW4IMSFMxNAhfQURSCg5bghJVU1IxFAxfQURSAKRVU1JBAVuCE1VTUjIUDV9BRFIApFVTUkEKAqBCFVsSUFUzQwAQSBQvBF9TQl9QQzAwWEhDSVJIVUKgHJKUAVBVM0NbghJTUzAxFAxfQURSAKRTU1BBAaAekpQKAlBVM0NbghNTUzAyFA1fQURSAKRTU1BBCgKgHpKUCgNQVTNDW4ITU1MwMxQNX0FEUgCkU1NQQQoDoB6SlAoEUFUzQ1uCE1NTMDQUDV9BRFIApFNTUEEKBKAekpQKBVBVM0NbghNTUzA1FA1fQURSAKRTU1BBCgWgHpKUCgZQVTNDW4ITU1MwNhQNX0FEUgCkU1NQQQoGoB6SlAoHUFUzQ1uCE1NTMDcUDV9BRFIApFNTUEEKB6AekpQKCFBVM0NbghNTUzA4FA1fQURSAKRTU1BBCgigHpKUCglQVTNDW4ITU1MwORQNX0FEUgCkU1NQQQoJoB6SlAoKUFUzQ1uCE1NTMTAUDV9BRFIApFNTUA==</data>
+				<data>
+				oEUZWxJQVTJDABBLGC8EX1NCX1BDMDBYSENJUkhVQqAV
+				kpQBUFUyQ1uCC0hTMDEIX0FEUgGgF5KUCgJQVTJDW4IM
+				SFMwMghfQURSCgKgF5KUCgNQVTJDW4IMSFMwMwhfQURS
+				CgOgF5KUCgRQVTJDW4IMSFMwNAhfQURSCgSgF5KUCgVQ
+				VTJDW4IMSFMwNQhfQURSCgWgF5KUCgZQVTJDW4IMSFMw
+				NghfQURSCgagF5KUCgdQVTJDW4IMSFMwNwhfQURSCgeg
+				F5KUCghQVTJDW4IMSFMwOAhfQURSCgigF5KUCglQVTJD
+				W4IMSFMwOQhfQURSCgmgF5KUCgpQVTJDW4IMSFMxMAhf
+				QURSCgqgF5KUCgtQVTJDW4IMSFMxMQhfQURSCgugF5KU
+				CgxQVTJDW4IMSFMxMghfQURSCgygF5KUCg1QVTJDW4IM
+				SFMxMwhfQURSCg2gF5KUCg5QVTJDW4IMSFMxNAhfQURS
+				Cg5bghJVU1IxFAxfQURSAKRVU1JBAVuCE1VTUjIUDV9B
+				RFIApFVTUkEKAqBCFVsSUFUzQwAQSBQvBF9TQl9QQzAw
+				WEhDSVJIVUKgHJKUAVBVM0NbghJTUzAxFAxfQURSAKRT
+				U1BBAaAekpQKAlBVM0NbghNTUzAyFA1fQURSAKRTU1BB
+				CgKgHpKUCgNQVTNDW4ITU1MwMxQNX0FEUgCkU1NQQQoD
+				oB6SlAoEUFUzQ1uCE1NTMDQUDV9BRFIApFNTUEEKBKAe
+				kpQKBVBVM0NbghNTUzA1FA1fQURSAKRTU1BBCgWgHpKU
+				CgZQVTNDW4ITU1MwNhQNX0FEUgCkU1NQQQoGoB6SlAoH
+				UFUzQ1uCE1NTMDcUDV9BRFIApFNTUEEKB6AekpQKCFBV
+				M0NbghNTUzA4FA1fQURSAKRTU1BBCgigHpKUCglQVTND
+				W4ITU1MwORQNX0FEUgCkU1NQQQoJoB6SlAoKUFUzQ1uC
+				E1NTMTAUDV9BRFIApFNTUA==
+				</data>
 				<key>Limit</key>
 				<integer>0</integer>
 				<key>Mask</key>
-				<data></data>
+				<data>
+				</data>
 				<key>OemTableId</key>
-				<data></data>
+				<data>
+				</data>
 				<key>Replace</key>
-				<data>CFhQVTIMAAAAABBLGC8EX1NCX1BDMDBYSENJUkhVQghYSDAxEgMBAFuCC0hTMDEIX0FEUgEIWEgwMgwAAAAAW4IMSFMwMghfQURSCgIIWEgwMwwAAAAAW4IMSFMwMwhfQURSCgMIWEgwNAwAAAAAW4IMSFMwNAhfQURSCgQIWEgwNQwAAAAAW4IMSFMwNQhfQURSCgUIWEgwNgwAAAAAW4IMSFMwNghfQURSCgYIWEgwNwwAAAAAW4IMSFMwNwhfQURSCgcIWEgwOAwAAAAAW4IMSFMwOAhfQURSCggIWEgwOQwAAAAAW4IMSFMwOQhfQURSCgkIWEgxMAwAAAAAW4IMSFMxMAhfQURSCgoIWEgxMQwAAAAAW4IMSFMxMQhfQURSCgsIWEgxMgwAAAAAW4IMSFMxMghfQURSCgwIWEgxMwwAAAAAW4IMSFMxMwhfQURSCg0IWEgxNAwAAAAAW4IMSFMxNAhfQURSCg5bghJVU1IxFAxfQURSAKRVU1JBAVuCE1VTUjIUDV9BRFIApFVTUkEKAghYUFUzDAAAAAAQSBQvBF9TQl9QQzAwWEhDSVJIVUIIWFMwMRIDAQBbghJTUzAxFAxfQURSAKRTU1BBAQhYUzAyDAAAAABbghNTUzAyFA1fQURSAKRTU1BBCgIIWFMwMwwAAAAAW4ITU1MwMxQNX0FEUgCkU1NQQQoDCFhTMDQMAAAAAFuCE1NTMDQUDV9BRFIApFNTUEEKBAhYUzA1DAAAAABbghNTUzA1FA1fQURSAKRTU1BBCgUIWFMwNgwAAAAAW4ITU1MwNhQNX0FEUgCkU1NQQQoGCFhTMDcMAAAAAFuCE1NTMDcUDV9BRFIApFNTUEEKBwhYUzA4DAAAAABbghNTUzA4FA1fQURSAKRTU1BBCggIWFMwOQwAAAAAW4ITU1MwORQNX0FEUgCkU1NQQQoJCFhTMTAMAAAAAFuCE1NTMTAUDV9BRFIApFNTUA==</data>
+				<data>
+				CFhQVTIMAAAAABBLGC8EX1NCX1BDMDBYSENJUkhVQghY
+				SDAxEgMBAFuCC0hTMDEIX0FEUgEIWEgwMgwAAAAAW4IM
+				SFMwMghfQURSCgIIWEgwMwwAAAAAW4IMSFMwMwhfQURS
+				CgMIWEgwNAwAAAAAW4IMSFMwNAhfQURSCgQIWEgwNQwA
+				AAAAW4IMSFMwNQhfQURSCgUIWEgwNgwAAAAAW4IMSFMw
+				NghfQURSCgYIWEgwNwwAAAAAW4IMSFMwNwhfQURSCgcI
+				WEgwOAwAAAAAW4IMSFMwOAhfQURSCggIWEgwOQwAAAAA
+				W4IMSFMwOQhfQURSCgkIWEgxMAwAAAAAW4IMSFMxMAhf
+				QURSCgoIWEgxMQwAAAAAW4IMSFMxMQhfQURSCgsIWEgx
+				MgwAAAAAW4IMSFMxMghfQURSCgwIWEgxMwwAAAAAW4IM
+				SFMxMwhfQURSCg0IWEgxNAwAAAAAW4IMSFMxNAhfQURS
+				Cg5bghJVU1IxFAxfQURSAKRVU1JBAVuCE1VTUjIUDV9B
+				RFIApFVTUkEKAghYUFUzDAAAAAAQSBQvBF9TQl9QQzAw
+				WEhDSVJIVUIIWFMwMRIDAQBbghJTUzAxFAxfQURSAKRT
+				U1BBAQhYUzAyDAAAAABbghNTUzAyFA1fQURSAKRTU1BB
+				CgIIWFMwMwwAAAAAW4ITU1MwMxQNX0FEUgCkU1NQQQoD
+				CFhTMDQMAAAAAFuCE1NTMDQUDV9BRFIApFNTUEEKBAhY
+				UzA1DAAAAABbghNTUzA1FA1fQURSAKRTU1BBCgUIWFMw
+				NgwAAAAAW4ITU1MwNhQNX0FEUgCkU1NQQQoGCFhTMDcM
+				AAAAAFuCE1NTMDcUDV9BRFIApFNTUEEKBwhYUzA4DAAA
+				AABbghNTUzA4FA1fQURSAKRTU1BBCggIWFMwOQwAAAAA
+				W4ITU1MwORQNX0FEUgCkU1NQQQoJCFhTMTAMAAAAAFuC
+				E1NTMTAUDV9BRFIApFNTUA==
+				</data>
 				<key>ReplaceMask</key>
-				<data></data>
+				<data>
+				</data>
 				<key>Skip</key>
 				<integer>0</integer>
 				<key>TableLength</key>
 				<integer>0</integer>
 				<key>TableSignature</key>
-				<data>RFNEVA==</data>
+				<data>
+				RFNEVA==
+				</data>
 			</dict>
 			<dict>
 				<key>Base</key>
@@ -176,23 +265,31 @@
 				<key>Enabled</key>
 				<true/>
 				<key>Find</key>
-				<data>k0FMNkQB</data>
+				<data>
+				k0FMNkQB
+				</data>
 				<key>Limit</key>
 				<integer>0</integer>
 				<key>Mask</key>
-				<data></data>
+				<data>
+				</data>
 				<key>OemTableId</key>
-				<data></data>
+				<data>
+				</data>
 				<key>Replace</key>
-				<data>kwoACwEA</data>
+				<data>
+				kwoACwEA
+				</data>
 				<key>ReplaceMask</key>
-				<data></data>
+				<data>
+				</data>
 				<key>Skip</key>
 				<integer>0</integer>
 				<key>TableLength</key>
 				<integer>0</integer>
 				<key>TableSignature</key>
-				<data></data>
+				<data>
+				</data>
 			</dict>
 			<dict>
 				<key>Base</key>
@@ -206,23 +303,32 @@
 				<key>Enabled</key>
 				<true/>
 				<key>Find</key>
-				<data>FBVfU1RBAKAKk1NUQVMBpAoPoQOkAA==</data>
+				<data>
+				FBVfU1RBAKAKk1NUQVMBpAoPoQOkAA==
+				</data>
 				<key>Limit</key>
 				<integer>0</integer>
 				<key>Mask</key>
-				<data></data>
+				<data>
+				</data>
 				<key>OemTableId</key>
-				<data></data>
+				<data>
+				</data>
 				<key>Replace</key>
-				<data>FBVfU1RBAKQKD6Ojo6Ojo6Ojo6Ojow==</data>
+				<data>
+				FBVfU1RBAKQKD6Ojo6Ojo6Ojo6Ojow==
+				</data>
 				<key>ReplaceMask</key>
-				<data></data>
+				<data>
+				</data>
 				<key>Skip</key>
 				<integer>0</integer>
 				<key>TableLength</key>
 				<integer>0</integer>
 				<key>TableSignature</key>
-				<data>RFNEVA==</data>
+				<data>
+				RFNEVA==
+				</data>
 			</dict>
 			<dict>
 				<key>Base</key>
@@ -236,23 +342,32 @@
 				<key>Enabled</key>
 				<true/>
 				<key>Find</key>
-				<data>FBVfU1RBAKAKk1NUQVMApAoPoQOkAA==</data>
+				<data>
+				FBVfU1RBAKAKk1NUQVMApAoPoQOkAA==
+				</data>
 				<key>Limit</key>
 				<integer>0</integer>
 				<key>Mask</key>
-				<data></data>
+				<data>
+				</data>
 				<key>OemTableId</key>
-				<data></data>
+				<data>
+				</data>
 				<key>Replace</key>
-				<data>FBVfU1RBAKQAo6Ojo6Ojo6Ojo6Ojow==</data>
+				<data>
+				FBVfU1RBAKQAo6Ojo6Ojo6Ojo6Ojow==
+				</data>
 				<key>ReplaceMask</key>
-				<data></data>
+				<data>
+				</data>
 				<key>Skip</key>
 				<integer>0</integer>
 				<key>TableLength</key>
 				<integer>0</integer>
 				<key>TableSignature</key>
-				<data>RFNEVA==</data>
+				<data>
+				RFNEVA==
+				</data>
 			</dict>
 			<dict>
 				<key>Base</key>
@@ -266,23 +381,33 @@
 				<key>Enabled</key>
 				<true/>
 				<key>Find</key>
-				<data>X09TSQ==</data>
+				<data>
+				X09TSQ==
+				</data>
 				<key>Limit</key>
 				<integer>0</integer>
 				<key>Mask</key>
-				<data></data>
+				<data>
+				</data>
 				<key>OemTableId</key>
-				<data>Tm90ZWJvb2s=</data>
+				<data>
+				Tm90ZWJvb2s=
+				</data>
 				<key>Replace</key>
-				<data>WE9TSQ==</data>
+				<data>
+				WE9TSQ==
+				</data>
 				<key>ReplaceMask</key>
-				<data></data>
+				<data>
+				</data>
 				<key>Skip</key>
 				<integer>0</integer>
 				<key>TableLength</key>
 				<integer>620086</integer>
 				<key>TableSignature</key>
-				<data>RFNEVA==</data>
+				<data>
+				RFNEVA==
+				</data>
 			</dict>
 			<dict>
 				<key>Base</key>
@@ -296,23 +421,35 @@
 				<key>Enabled</key>
 				<true/>
 				<key>Find</key>
-				<data>FC9fUTBGAKARkpVNU09TT1NXOEJSVE4KhqAUQVRLUF5eXl4uQVRLRElBTkUKL6QA</data>
+				<data>
+				FC9fUTBGAKARkpVNU09TT1NXOEJSVE4KhqAUQVRLUF5e
+				Xl4uQVRLRElBTkUKL6QA
+				</data>
 				<key>Limit</key>
 				<integer>0</integer>
 				<key>Mask</key>
-				<data></data>
+				<data>
+				</data>
 				<key>OemTableId</key>
-				<data>Tm90ZWJvb2s=</data>
+				<data>
+				Tm90ZWJvb2s=
+				</data>
 				<key>Replace</key>
-				<data>FC9YUTBGAKARkpVNU09TT1NXOEJSVE4KhqAUQVRLUF5eXl4uQVRLRElBTkUKL6QA</data>
+				<data>
+				FC9YUTBGAKARkpVNU09TT1NXOEJSVE4KhqAUQVRLUF5e
+				Xl4uQVRLRElBTkUKL6QA
+				</data>
 				<key>ReplaceMask</key>
-				<data></data>
+				<data>
+				</data>
 				<key>Skip</key>
 				<integer>0</integer>
 				<key>TableLength</key>
 				<integer>620086</integer>
 				<key>TableSignature</key>
-				<data>RFNEVA==</data>
+				<data>
+				RFNEVA==
+				</data>
 			</dict>
 			<dict>
 				<key>Base</key>
@@ -326,23 +463,32 @@
 				<key>Enabled</key>
 				<true/>
 				<key>Find</key>
-				<data>X1ExMg==</data>
+				<data>
+				X1ExMg==
+				</data>
 				<key>Limit</key>
 				<integer>0</integer>
 				<key>Mask</key>
-				<data></data>
+				<data>
+				</data>
 				<key>OemTableId</key>
-				<data></data>
+				<data>
+				</data>
 				<key>Replace</key>
-				<data>WFExMg==</data>
+				<data>
+				WFExMg==
+				</data>
 				<key>ReplaceMask</key>
-				<data></data>
+				<data>
+				</data>
 				<key>Skip</key>
 				<integer>0</integer>
 				<key>TableLength</key>
 				<integer>0</integer>
 				<key>TableSignature</key>
-				<data>RFNEVA==</data>
+				<data>
+				RFNEVA==
+				</data>
 			</dict>
 			<dict>
 				<key>Base</key>
@@ -356,23 +502,35 @@
 				<key>Enabled</key>
 				<true/>
 				<key>Find</key>
-				<data>FCZLQkxVAKAfQVRLUHtLQkxDCoBhoBFhXl5eXi5BVEtESUFORQrH</data>
+				<data>
+				FCZLQkxVAKAfQVRLUHtLQkxDCoBhoBFhXl5eXi5BVEtE
+				SUFORQrH
+				</data>
 				<key>Limit</key>
 				<integer>0</integer>
 				<key>Mask</key>
-				<data></data>
+				<data>
+				</data>
 				<key>OemTableId</key>
-				<data>Tm90ZWJvb2s=</data>
+				<data>
+				Tm90ZWJvb2s=
+				</data>
 				<key>Replace</key>
-				<data>FCZYQkxVAKAfQVRLUHtLQkxDCoBhoBFhXl5eXi5BVEtESUFORQrH</data>
+				<data>
+				FCZYQkxVAKAfQVRLUHtLQkxDCoBhoBFhXl5eXi5BVEtE
+				SUFORQrH
+				</data>
 				<key>ReplaceMask</key>
-				<data></data>
+				<data>
+				</data>
 				<key>Skip</key>
 				<integer>0</integer>
 				<key>TableLength</key>
 				<integer>620086</integer>
 				<key>TableSignature</key>
-				<data>RFNEVA==</data>
+				<data>
+				RFNEVA==
+				</data>
 			</dict>
 			<dict>
 				<key>Base</key>
@@ -386,23 +544,33 @@
 				<key>Enabled</key>
 				<true/>
 				<key>Find</key>
-				<data>FBJJQU5FCUlBTlFohkFUS0QK/w==</data>
+				<data>
+				FBJJQU5FCUlBTlFohkFUS0QK/w==
+				</data>
 				<key>Limit</key>
 				<integer>0</integer>
 				<key>Mask</key>
-				<data></data>
+				<data>
+				</data>
 				<key>OemTableId</key>
-				<data>Tm90ZWJvb2s=</data>
+				<data>
+				Tm90ZWJvb2s=
+				</data>
 				<key>Replace</key>
-				<data>FBJYQU5FCUlBTlFohkFUS0QK/w==</data>
+				<data>
+				FBJYQU5FCUlBTlFohkFUS0QK/w==
+				</data>
 				<key>ReplaceMask</key>
-				<data></data>
+				<data>
+				</data>
 				<key>Skip</key>
 				<integer>0</integer>
 				<key>TableLength</key>
 				<integer>620086</integer>
 				<key>TableSignature</key>
-				<data>RFNEVA==</data>
+				<data>
+				RFNEVA==
+				</data>
 			</dict>
 			<dict>
 				<key>Base</key>
@@ -416,23 +584,73 @@
 				<key>Enabled</key>
 				<false/>
 				<key>Find</key>
-				<data>FB1fUTE2AKAUQVRLUF5eXl4uQVRLRElBTkUKfKQA</data>
+				<data>
+				FB1fUTE2AKAUQVRLUF5eXl4uQVRLRElBTkUKfKQA
+				</data>
 				<key>Limit</key>
 				<integer>0</integer>
 				<key>Mask</key>
-				<data></data>
+				<data>
+				</data>
 				<key>OemTableId</key>
-				<data>Tm90ZWJvb2s=</data>
+				<data>
+				Tm90ZWJvb2s=
+				</data>
 				<key>Replace</key>
-				<data>FB1YUTE2AKAUQVRLUF5eXl4uQVRLRElBTkUKfKQA</data>
+				<data>
+				FB1YUTE2AKAUQVRLUF5eXl4uQVRLRElBTkUKfKQA
+				</data>
 				<key>ReplaceMask</key>
-				<data></data>
+				<data>
+				</data>
 				<key>Skip</key>
 				<integer>0</integer>
 				<key>TableLength</key>
 				<integer>620086</integer>
 				<key>TableSignature</key>
-				<data>RFNEVA==</data>
+				<data>
+				RFNEVA==
+				</data>
+			</dict>
+			<dict>
+				<key>Base</key>
+				<string></string>
+				<key>BaseSkip</key>
+				<integer>0</integer>
+				<key>Comment</key>
+				<string>Rename PEPD _DSM for keyboard backlight restore</string>
+				<key>Count</key>
+				<integer>1</integer>
+				<key>Enabled</key>
+				<true/>
+				<key>Find</key>
+				<data>
+				FEjdX0RTTQygRtmTaBETChCgQOvE0mziEbz9CAAgDJpm
+				</data>
+				<key>Limit</key>
+				<integer>0</integer>
+				<key>Mask</key>
+				<data>
+				</data>
+				<key>OemTableId</key>
+				<data>
+				Tm90ZWJvb2s=
+				</data>
+				<key>Replace</key>
+				<data>
+				FEjdWERTTQygRtmTaBETChCgQOvE0mziEbz9CAAgDJpm
+				</data>
+				<key>ReplaceMask</key>
+				<data>
+				</data>
+				<key>Skip</key>
+				<integer>0</integer>
+				<key>TableLength</key>
+				<integer>620086</integer>
+				<key>TableSignature</key>
+				<data>
+				RFNEVA==
+				</data>
 			</dict>
 		</array>
 		<key>Quirks</key>
@@ -467,17 +685,25 @@
 				<key>Enabled</key>
 				<true/>
 				<key>Find</key>
-				<data>AFAAbABhAHQAZgBvAHIAbQBTAHUAcABwAG8AcgB0AC4AcABsAGkAcwB0</data>
+				<data>
+				AFAAbABhAHQAZgBvAHIAbQBTAHUAcABwAG8AcgB0AC4A
+				cABsAGkAcwB0
+				</data>
 				<key>Identifier</key>
 				<string>Apple</string>
 				<key>Limit</key>
 				<integer>0</integer>
 				<key>Mask</key>
-				<data></data>
+				<data>
+				</data>
 				<key>Replace</key>
-				<data>AC4ALgAuAC4ALgAuAC4ALgAuAC4ALgAuAC4ALgAuAC4ALgAuAC4ALgAu</data>
+				<data>
+				AC4ALgAuAC4ALgAuAC4ALgAuAC4ALgAuAC4ALgAuAC4A
+				LgAuAC4ALgAu
+				</data>
 				<key>ReplaceMask</key>
-				<data></data>
+				<data>
+				</data>
 				<key>Skip</key>
 				<integer>0</integer>
 			</dict>
@@ -542,9 +768,13 @@
 			<key>PciRoot(0x0)/Pci(0x2,0x0)</key>
 			<dict>
 				<key>framebuffer-patch-enable</key>
-				<data>AQAAAA==</data>
+				<data>
+				AQAAAA==
+				</data>
 				<key>framebuffer-stolenmem</key>
-				<data>AADAAw==</data>
+				<data>
+				AADAAw==
+				</data>
 			</dict>
 		</dict>
 		<key>Delete</key>
@@ -760,7 +990,7 @@
 				<key>Comment</key>
 				<string></string>
 				<key>Enabled</key>
-				<true/>
+				<false/>
 				<key>ExecutablePath</key>
 				<string>Contents/MacOS/MT7902WiFi</string>
 				<key>MaxKernel</key>
@@ -1130,15 +1360,55 @@
 				<key>PlistPath</key>
 				<string>Contents/Info.plist</string>
 			</dict>
+			<dict>
+				<key>Arch</key>
+				<string>x86_64</string>
+				<key>BundlePath</key>
+				<string>S0ixStandby.kext</string>
+				<key>Comment</key>
+				<string>S0ixStandby 0.8.2</string>
+				<key>Enabled</key>
+				<true/>
+				<key>ExecutablePath</key>
+				<string>Contents/MacOS/S0ixStandby</string>
+				<key>MaxKernel</key>
+				<string></string>
+				<key>MinKernel</key>
+				<string></string>
+				<key>PlistPath</key>
+				<string>Contents/Info.plist</string>
+			</dict>
+			<dict>
+				<key>Arch</key>
+				<string>x86_64</string>
+				<key>BundlePath</key>
+				<string>DeepIdleInputWake.kext</string>
+				<key>Comment</key>
+				<string>Deep Idle wake with the internal PS/2 keyboard</string>
+				<key>Enabled</key>
+				<true/>
+				<key>ExecutablePath</key>
+				<string>Contents/MacOS/DeepIdleInputWake</string>
+				<key>MaxKernel</key>
+				<string>25.99.99</string>
+				<key>MinKernel</key>
+				<string>25.0.0</string>
+				<key>PlistPath</key>
+				<string>Contents/Info.plist</string>
+			</dict>
 		</array>
 		<key>Block</key>
 		<array/>
 		<key>Emulate</key>
 		<dict>
 			<key>Cpuid1Data</key>
-			<data>VQYKAAAAgAAAAAAAAAAAAA==</data>
+			<data>
+			5QYHAAAAgAAAAAAAAAAAAA==
+			</data>
 			<key>Cpuid1Mask</key>
-			<data>/////wAA/wAAAAAAAAAAAA==</data>
+			<data>
+			/////wAA/wAAAAAAAAAAAA==
+			</data>
 			<key>DummyPowerManagement</key>
 			<false/>
 			<key>MaxKernel</key>
@@ -1160,23 +1430,29 @@
 				<key>Count</key>
 				<integer>1</integer>
 				<key>Enabled</key>
-				<true/>
+				<false/>
 				<key>Find</key>
-				<data>SIt1mGaFwHUEZrj//w+3wIlFiItG</data>
+				<data>
+				SIt1mEyLZdBmhcB1BGa4//9IgX2ggQAAAA+TwQ+3wA==
+				</data>
 				<key>Identifier</key>
 				<string>org.b00t0x.WhateverXe</string>
 				<key>Limit</key>
 				<integer>0</integer>
 				<key>Mask</key>
-				<data></data>
+				<data>
+				</data>
 				<key>MaxKernel</key>
 				<string></string>
 				<key>MinKernel</key>
 				<string></string>
 				<key>Replace</key>
-				<data>SIt1mGaFwHUEZrgAAg+3wIlFiItG</data>
+				<data>
+				SIt1mEyLZdBmhcB1BGa4AAJIgX2ggQAAAA+TwQ+3wA==
+				</data>
 				<key>ReplaceMask</key>
-				<data></data>
+				<data>
+				</data>
 				<key>Skip</key>
 				<integer>0</integer>
 			</dict>
@@ -1192,21 +1468,26 @@
 				<key>Enabled</key>
 				<false/>
 				<key>Find</key>
-				<data></data>
+				<data>
+				</data>
 				<key>Identifier</key>
 				<string>kernel</string>
 				<key>Limit</key>
 				<integer>0</integer>
 				<key>Mask</key>
-				<data></data>
+				<data>
+				</data>
 				<key>MaxKernel</key>
 				<string></string>
 				<key>MinKernel</key>
 				<string>20.0.0</string>
 				<key>Replace</key>
-				<data>uAAAAADD</data>
+				<data>
+				uAAAAADD
+				</data>
 				<key>ReplaceMask</key>
-				<data></data>
+				<data>
+				</data>
 				<key>Skip</key>
 				<integer>0</integer>
 			</dict>
@@ -1222,21 +1503,26 @@
 				<key>Enabled</key>
 				<false/>
 				<key>Find</key>
-				<data></data>
+				<data>
+				</data>
 				<key>Identifier</key>
 				<string>com.apple.filesystems.apfs</string>
 				<key>Limit</key>
 				<integer>0</integer>
 				<key>Mask</key>
-				<data></data>
+				<data>
+				</data>
 				<key>MaxKernel</key>
 				<string></string>
 				<key>MinKernel</key>
 				<string>22.0.0</string>
 				<key>Replace</key>
-				<data>uAAAAADD</data>
+				<data>
+				uAAAAADD
+				</data>
 				<key>ReplaceMask</key>
-				<data></data>
+				<data>
+				</data>
 				<key>Skip</key>
 				<integer>0</integer>
 			</dict>
@@ -1252,21 +1538,28 @@
 				<key>Enabled</key>
 				<false/>
 				<key>Find</key>
-				<data>AQAAAOgAAAAAhcB1</data>
+				<data>
+				AQAAAOgAAAAAhcB1
+				</data>
 				<key>Identifier</key>
 				<string>com.apple.driver.AppleMobileFileIntegrity</string>
 				<key>Limit</key>
 				<integer>0</integer>
 				<key>Mask</key>
-				<data>//////8AAAAA////</data>
+				<data>
+				//////8AAAAA////
+				</data>
 				<key>MaxKernel</key>
 				<string></string>
 				<key>MinKernel</key>
 				<string>22.0.0</string>
 				<key>Replace</key>
-				<data>AQAAALgBAAAAhcB1</data>
+				<data>
+				AQAAALgBAAAAhcB1
+				</data>
 				<key>ReplaceMask</key>
-				<data></data>
+				<data>
+				</data>
 				<key>Skip</key>
 				<integer>0</integer>
 			</dict>
@@ -1282,21 +1575,26 @@
 				<key>Enabled</key>
 				<false/>
 				<key>Find</key>
-				<data></data>
+				<data>
+				</data>
 				<key>Identifier</key>
 				<string>com.apple.iokit.IOBluetoothFamily</string>
 				<key>Limit</key>
 				<integer>0</integer>
 				<key>Mask</key>
-				<data></data>
+				<data>
+				</data>
 				<key>MaxKernel</key>
 				<string></string>
 				<key>MinKernel</key>
 				<string></string>
 				<key>Replace</key>
-				<data>ww==</data>
+				<data>
+				ww==
+				</data>
 				<key>ReplaceMask</key>
-				<data></data>
+				<data>
+				</data>
 				<key>Skip</key>
 				<integer>0</integer>
 			</dict>
@@ -1397,7 +1695,7 @@
 			<key>TakeoffDelay</key>
 			<integer>0</integer>
 			<key>Timeout</key>
-			<integer>0</integer>
+			<integer>30</integer>
 		</dict>
 		<key>Debug</key>
 		<dict>
@@ -1439,9 +1737,11 @@
 			<key>HaltLevel</key>
 			<integer>2147483648</integer>
 			<key>PasswordHash</key>
-			<data></data>
+			<data>
+			</data>
 			<key>PasswordSalt</key>
-			<data></data>
+			<data>
+			</data>
 			<key>ScanPolicy</key>
 			<integer>0</integer>
 			<key>SecureBootModel</key>
@@ -1466,7 +1766,9 @@
 				<key>LineControl</key>
 				<integer>3</integer>
 				<key>PciDeviceInfo</key>
-				<data>/w==</data>
+				<data>
+				/w==
+				</data>
 				<key>RegisterAccessWidth</key>
 				<integer>8</integer>
 				<key>RegisterBase</key>
@@ -1516,7 +1818,9 @@
 			<key>4D1EDE05-38C7-4A6A-9CC6-4BCCA8B38C14</key>
 			<dict>
 				<key>DefaultBackgroundColor</key>
-				<data>AAAAAA==</data>
+				<data>
+				AAAAAA==
+				</data>
 			</dict>
 			<key>4D1FDA02-38C7-4A6A-9CC6-4BCCA8B30102</key>
 			<dict>
@@ -1532,17 +1836,27 @@
 				<key>ForceDisplayRotationInEFI</key>
 				<integer>0</integer>
 				<key>StartupMute</key>
-				<data>AA==</data>
+				<data>
+				AA==
+				</data>
 				<key>SystemAudioVolume</key>
-				<data>Rg==</data>
+				<data>
+				Rg==
+				</data>
 				<key>bluetoothExternalDongleFailed</key>
-				<data>AA==</data>
+				<data>
+				AA==
+				</data>
 				<key>bluetoothInternalControllerInfo</key>
-				<data>AAAAAAAAAAAAAAAAAAA=</data>
+				<data>
+				AAAAAAAAAAAAAAAAAAA=
+				</data>
 				<key>boot-args</key>
-				<string>-lilubetaall -mt7902noverify mt7902-cc=BD -allow3d -disablegfxfirmware TSC_sync_margin=0 keepsyms=1</string>
+				<string>-lilubetaall -mt7902noverify mt7902-cc=BD -allow3d -disablegfxfirmware TSC_sync_margin=0 keepsyms=1 -wex-s0-csb-resync -wex-d13-dc9-pwroff -s0ixpwrbtnwake -s0ixpcidump -wex-noccs wexpaneltype=9 -diwnotp diwkbdirq=1</string>
 				<key>csr-active-config</key>
-				<data>AwgAAA==</data>
+				<data>
+				AwgAAA==
+				</data>
 				<key>prev-lang:kbd</key>
 				<string>en-US:0</string>
 				<key>run-efi-updater</key>
@@ -1623,7 +1937,8 @@
 			<key>ProcessorType</key>
 			<integer>3841</integer>
 			<key>ROM</key>
-			<data></data>
+			<data>
+			</data>
 			<key>SpoofVendor</key>
 			<true/>
 			<key>SystemMemoryStatus</key>
