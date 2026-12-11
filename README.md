@@ -1,9 +1,6 @@
 # ASUS Vivobook X1605VA Hackintosh
 
-OpenCore for macOS Tahoe with custom ASUS device controls and built-in touchpad
-support in the boot picker.
-
-**Development EFI.** Keep a bootable recovery copy when updating.
+OpenCore Configuration for macOS Tahoe.
 
 ## Included projects
 
@@ -42,9 +39,9 @@ Use the supplied builds and keep their existing OpenCore entries and settings wh
 
 ## Sleep and lid behavior
 
-`MT7902WiFi.kext` was unstable during sleep and wake. It could hang on resume and block restart or shutdown. With the driver disabled, macOS entered Deep Idle and resumed repeatedly.
+The `MT7902WiFi.kext` was unstable during sleep and wake. It causes hang on resume and block restart or shutdown. With the driver disabled, macOS entered Deep Idle and resumed repeatedly.
 
-Close the lid directly while the laptop is awake to sleep, and open it to wake. If you choose **Apple menu → Sleep** first and then close the lid, the laptop can briefly wake and go back to sleep. The ASUS firmware uses one embedded-controller wake interrupt for both lid movements, so the close event can wake macOS before it can read the lid position.
+Close the lid directly while the laptop is awake to sleep, and open it to wake. If you choose **Apple menu → Sleep** first and then close the lid, the laptop will briefly wake and go back to sleep. The ASUS firmware only uses one embedded-controller wake interrupt for both lid close and open movements, so the close event can wake macOS before it can read the lid position.
 
 ## Get started
 
