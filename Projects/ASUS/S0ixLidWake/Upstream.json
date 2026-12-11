@@ -1,0 +1,11 @@
+{
+  "repository": "https://github.com/labrouss/S0ixStandby.git",
+  "commit": "1ed6a2aa4d1c51d93448cf51fde4c72ad26a8656",
+  "version": "0.8.2",
+  "ec_filter_commit": "4271bc9dd6a80d167fc214a8173517fdbead2db0",
+  "sdk_repository": "https://github.com/acidanthera/MacKernelSDK.git",
+  "sdk_commit": "3f750085caa17ec3a7880f11c11bf4f48cd6a164",
+  "patch": "S0ixStandby-asus-lid.patch",
+  "profile": "ASUS X1605VA BIOS 305",
+  "revision": 1
+}

@@ -1,0 +1,28 @@
+name: ASUS lid-wake test build
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - Projects/ASUS/S0ixLidWake/**
+      - .github/workflows/asus-lid-wake-test.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test query policy and build opt-in Release and Debug kexts
+        run: python3 Projects/ASUS/S0ixLidWake/build.py
+      - name: Upload experimental builds
+        uses: actions/upload-artifact@v4
+        with:
+          name: ASUS-X1605VA-Lid-Wake-Experiment
+          path: Projects/ASUS/S0ixLidWake/build/*.zip
+          if-no-files-found: error
+          retention-days: 14

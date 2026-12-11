@@ -1,0 +1,4 @@
+*.patch text eol=lf -whitespace
+*.py text eol=lf
+*.cpp text eol=lf
+*.json text eol=lf
