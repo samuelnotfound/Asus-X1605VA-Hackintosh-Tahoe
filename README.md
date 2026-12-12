@@ -1,56 +1,106 @@
 # ASUS Vivobook X1605VA Hackintosh
 
-OpenCore Configuration for macOS Tahoe.
+![macOS](https://img.shields.io/badge/macOS-Tahoe-black?style=for-the-badge&logo=apple)
+![Bootloader](https://img.shields.io/badge/Bootloader-OpenCore-1f6feb?style=for-the-badge)
+![BIOS](https://img.shields.io/badge/ASUS%20Control-BIOS%20305-555555?style=for-the-badge)
 
-## Included projects
+OpenCore EFI for the **ASUS Vivobook X1605VA**, supporting the **Intel Core
+i5-13500H** and **i9-13900H** variants on **macOS Tahoe**.
 
-- **[ASUS Control](Projects/ASUS/AsusControl)** — fan profiles, live fan speed,
-  touchpad control, function-key mode and keyboard-backlight timeout in System Settings.
-- **[ASUS Touchpad UEFI driver](Projects/ASUS/AsusX1605VATouchpadDxe)** — use the
-  built-in touchpad in the OpenCore picker before macOS starts.
+Includes Intel Iris Xe support through WhateverXe, custom audio and touchpad
+drivers, and native ASUS controls in System Settings.
 
-## Hardware support
+## 💻 Hardware
 
-For the **i5-13500H and i9-13900H** variants. ASUS Control currently targets **BIOS 305**.
+| Component | Details |
+| :--- | :--- |
+| **Laptop** | ASUS Vivobook X1605VA |
+| **CPU** | Intel Core i5-13500H / i9-13900H |
+| **Graphics** | Intel Iris Xe |
+| **Audio** | Realtek ALC256 (`10ec:0256`), custom layout **26** |
+| **Touchpad** | ASUS ASUE1306, I²C with APIC interrupts |
+| **Wireless** | MediaTek MT7902; Wi-Fi disabled in this EFI |
+| **SMBIOS** | `MacBookPro16,2` |
+| **ASUS Control profile** | X1605VA, BIOS **305** |
 
-| Feature | Support |
-| --- | --- |
-| CPU, webcam, USB | Working |
-| Audio and microphone | Realtek ALC256 with custom layout 26 and SimpleHDA |
-| Touchpad | ASUS ASUE1306 working in APIC mode with the VoodooI2C fork and VoodooI2CHID |
-| Intel Iris Xe graphics | Uses the WhateverXe fork and [WhateverXe Graphics 0.4.6](https://github.com/b00t0x/WhateverXe-Graphics/releases/tag/v0.4.6) |
-| Sleep and wake | Works with `MT7902WiFi.kext` disabled |
-| Wi-Fi | Disabled |
-| Bluetooth | Uses separate MediaTek Bluetooth kexts |
-| HDMI | Untested |
-| AirDrop | Does not work |
-| Fingerprint reader | Unsupported |
+## 📊 Support status
 
-## Custom kext builds
+| Feature | Status | Notes |
+| :--- | :--- | :--- |
+| CPU, webcam and USB | ✅ Working | Uses the supplied EFI configuration. |
+| Intel Iris Xe graphics | ✅ Supported | WhateverXe fork + WhateverXe Graphics **0.4.6**. |
+| Audio and microphone | ✅ Working | Custom AppleALC layout **26** + SimpleHDA. |
+| Touchpad | ✅ Working | VoodooI2C fork + VoodooI2CHID in APIC mode. |
+| Sleep and wake | ✅ Working | Deep Idle; requires `MT7902WiFi.kext` to remain disabled. |
+| Bluetooth | Drivers included | Separate MediaTek Bluetooth kexts. |
+| Wi-Fi | ⛔ Disabled | MT7902 driver causes sleep/wake instability. |
+| AirDrop | ❌ Not working | — |
+| Fingerprint reader | ❌ Unsupported | — |
+| HDMI | ❔ Untested | — |
 
-Use the supplied builds and keep their existing OpenCore entries and settings when updating the EFI.
+## 🌙 Sleep and wake
 
-| Kext | Changes in this build |
-| --- | --- |
-| `AsusSMC.kext` 1.4.1 | The EFI uses the custom build from ASUS Control. It adds support for fan profiles, fan speed monitoring, touchpad control, function-key mode, and keyboard-backlight timeout. [ASUS Control driver source and build instructions](Projects/ASUS/AsusControl#build-and-install) |
-| `VoodooI2C.kext` 2.9.1 | Adds a fallback for the Intel I2C1 controller (`8086:51e9`) if its interrupt fails to register. The fallback polls the controller to finish I2C transfers. The ASUE1306 touchpad uses its own APIC interrupt and `VoodooI2CHID.kext`. [VoodooI2C fork commit `5a5bd0d`](https://github.com/samuelnotfound/VoodooI2C/commit/5a5bd0da6a3ffa0365da1791b7acd0d9489c666b) |
-| `AppleALC.kext` 1.9.8 | Rebuilt for the Realtek ALC256 (`10ec:0256`) with custom layout 26, created in the fork for this laptop. The build keeps the board-specific layout, platform, and pin configuration. OpenCore selects layout 26, and `SimpleHDA.kext` is part of the Tahoe audio setup. [Custom AppleALC layout 26 fork](https://github.com/samuelnotfound/AppleALC/tree/x1605va-layout26-only) |
-| `WhateverXe.kext` 0.8.6 | The EFI build includes the GPU and eDP Deep Idle wake fixes, `-wex-noccs` for the compute-ring hang, and `wexpaneltype=9` for the internal panel fallback. The fork’s `main` also carries these changes on the 0.8.7 base. [EFI build source](https://github.com/samuelnotfound/WhateverXe/tree/be47aa6df88b30558d67de4280ec42ed3ad7c544) · [Fork README and patch credits](https://github.com/samuelnotfound/WhateverXe/blob/main/README.md) |
+**Close the lid while the laptop is awake to sleep, and open it to wake.**
 
-## Sleep and lid behavior
+Choosing **Apple menu → Sleep** and then closing the lid causes a brief wake
+before the laptop sleeps again. ASUS uses the same embedded-controller wake
+interrupt for both lid movements, so closing the lid can wake macOS before it
+reads the closed position.
 
-The `MT7902WiFi.kext` was unstable during sleep and wake. It causes hang on resume and block restart or shutdown. With the driver disabled, macOS entered Deep Idle and resumed repeatedly.
+Keep **`MT7902WiFi.kext` disabled**. With it enabled, resume can hang and restart
+or shutdown can stall. With it disabled, repeated Deep Idle sleep/wake cycles
+have worked.
 
-Close the lid directly while the laptop is awake to sleep, and open it to wake. If you choose **Apple menu → Sleep** first and then close the lid, the laptop will briefly wake and go back to sleep. The ASUS firmware only uses one embedded-controller wake interrupt for both lid close and open movements, so the close event can wake macOS before it can read the lid position.
+## 🧩 Included projects
 
-## Get started
+| Project | Purpose |
+| :--- | :--- |
+| **[ASUS Control](Projects/ASUS/AsusControl)** | Fan profiles, live RPM, touchpad control, function-key mode and keyboard-backlight timeout in System Settings. |
+| **[ASUS Touchpad UEFI driver](Projects/ASUS/AsusX1605VATouchpadDxe)** | Built-in touchpad support in the OpenCore picker. |
 
-1. Disable **Secure Boot**, **Fast Boot** and **VMD** in BIOS.
-2. Generate your own SMBIOS identity and enter it in `PlatformInfo → Generic` in `EFI/OC/config.plist`. The published identity fields are blank.
-3. Keep a recovery EFI. Copy the OpenCore files to your EFI partition and preserve any Windows or other bootloader directories. Follow the graphics installation instructions in the [WhateverXe fork README](https://github.com/samuelnotfound/WhateverXe/blob/main/README.md).
-4. Build [ASUS Control](Projects/ASUS/AsusControl#build-and-install) for device settings.
+## 🔧 Custom driver builds
 
-Graphics patches, the preference pane and the EFI are updated separately. Each
-project's README contains its build instructions and version source.
+Use the supplied builds and preserve their OpenCore entries and settings when
+updating. These builds include changes for this laptop.
 
-[Credits](docs/CREDITS.md) · [License](LICENSE)
+| Driver | Bundled version | Changes and source |
+| :--- | :--- | :--- |
+| **AsusSMC** | `1.4.1` | Extended ASUS Control interface for fan profiles, RPM and input settings. [Source and build instructions](Projects/ASUS/AsusControl#build-and-install). |
+| **WhateverXe** | `0.8.6` | GPU and eDP Deep Idle wake fixes, `-wex-noccs` for the compute-ring hang, and `wexpaneltype=9` for the internal panel fallback. [EFI build source](https://github.com/samuelnotfound/WhateverXe/tree/be47aa6df88b30558d67de4280ec42ed3ad7c544) · [Fork guide and credits](https://github.com/samuelnotfound/WhateverXe/blob/main/README.md). |
+| **AppleALC** | `1.9.8` | Custom ALC256 layout **26**, including the board-specific layout, platform and pin configuration. Used with SimpleHDA. [Audio fork](https://github.com/samuelnotfound/AppleALC/tree/x1605va-layout26-only). |
+| **VoodooI2C** | `2.9.1` | Completion-polling fallback for Intel I2C1 (`8086:51e9`) if its interrupt cannot register. The touchpad retains its own APIC interrupt through VoodooI2CHID. [Fork commit](https://github.com/samuelnotfound/VoodooI2C/commit/5a5bd0da6a3ffa0365da1791b7acd0d9489c666b). |
+
+Sleep support uses **stock S0ixStandby `0.8.2`** and **DeepIdleInputWake `1.1.1`**.
+
+## 🛠 BIOS settings
+
+| Setting | Value |
+| :--- | :--- |
+| **Secure Boot** | Disabled |
+| **Fast Boot** | Disabled |
+| **Intel VMD** | Disabled |
+
+## 🚀 Getting started
+
+1. **Keep a recovery EFI** and apply the BIOS settings above.
+2. **Generate your own SMBIOS identity** with [GenSMBIOS](https://github.com/corpnewt/GenSMBIOS), using `MacBookPro16,2`. In `EFI/OC/config.plist`, fill in `SystemSerialNumber`, `MLB`, `SystemUUID` and `ROM` under **PlatformInfo → Generic**. The published identity fields are blank.
+3. **Copy the OpenCore files** to your EFI partition, preserving Windows and any other bootloader directories.
+4. **Install the graphics components** using the [WhateverXe fork guide](https://github.com/samuelnotfound/WhateverXe/blob/main/README.md) and [WhateverXe Graphics 0.4.6](https://github.com/b00t0x/WhateverXe-Graphics/releases/tag/v0.4.6).
+5. **Build and install [ASUS Control](Projects/ASUS/AsusControl#build-and-install)** for the System Settings preference pane.
+
+The EFI, graphics package and ASUS Control pane are updated separately. Follow
+each project's instructions when updating its components.
+
+## 👏 Credits
+
+- **[Heitorpoggi](https://github.com/Heitorpoggi/ASUS-VivoBook-16X-Hackintosh-)** — ASUS EFI baseline and README inspiration.
+- **[Acidanthera](https://github.com/acidanthera)** — OpenCore, Lilu, VirtualSMC, AppleALC and other bundled components.
+- **[b00t0x](https://github.com/b00t0x/WhateverXe)** — WhateverXe and Intel Iris Xe support.
+- **[labrouss](https://github.com/labrouss/S0ixStandby)** — S0ixStandby and DeepIdleInputWake.
+- **[hieplpvip](https://github.com/hieplpvip/AsusSMC)** — AsusSMC.
+- **[MrSenaru](https://github.com/MrSenaru)** — i9-13900H testing.
+
+See [full credits and driver licenses](docs/CREDITS.md) for the remaining projects,
+references and patch authors.
+
+[License](LICENSE)
