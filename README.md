@@ -71,6 +71,8 @@ updating. These builds include changes for this laptop.
 | **VoodooI2C** | `2.9.1` | Completion-polling fallback for Intel I2C1 (`8086:51e9`) if its interrupt cannot register. The touchpad retains its own APIC interrupt through VoodooI2CHID. [Fork commit](https://github.com/samuelnotfound/VoodooI2C/commit/5a5bd0da6a3ffa0365da1791b7acd0d9489c666b). |
 
 Sleep support uses **stock S0ixStandby `0.8.2`** and **DeepIdleInputWake `1.1.1`**.
+The [annotated ACPI source](Projects/ASUS/ACPI) explains the sleep, lid wake,
+keyboard backlight, and hotkey tables and their OpenCore renames.
 
 ## 🛠 BIOS settings
 
