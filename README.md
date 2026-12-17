@@ -36,7 +36,7 @@ drivers, and native ASUS controls in System Settings.
 | Wi-Fi | ⛔ Disabled | MT7902 driver causes sleep/wake instability. |
 | AirDrop | ❌ Not working | — |
 | Fingerprint reader | ❌ Unsupported | — |
-| HDMI | ❔ Untested | — |
+| HDMI | ✅ Working | — |
 
 ## 🌙 Sleep and wake
 
