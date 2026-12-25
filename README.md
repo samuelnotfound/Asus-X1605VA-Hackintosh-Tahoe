@@ -19,7 +19,7 @@ drivers, and native ASUS controls in System Settings.
 | **Graphics** | Intel Iris Xe |
 | **Audio** | Realtek ALC256 (`10ec:0256`), custom layout **26** |
 | **Touchpad** | ASUS ASUE1306, I²C with APIC interrupts |
-| **Wireless** | MediaTek MT7902; Wi-Fi disabled in this EFI |
+| **Wireless** | MediaTek MT7902 |
 | **SMBIOS** | `MacBookPro16,2` |
 | **ASUS Control profile** | X1605VA, BIOS **305** |
 
@@ -33,7 +33,7 @@ drivers, and native ASUS controls in System Settings.
 | Touchpad | ✅ Working | VoodooI2C fork + VoodooI2CHID in APIC mode. |
 | Sleep and wake | ✅ Working | Deep Idle; requires `MT7902WiFi.kext` to remain disabled. |
 | Bluetooth | Drivers included | Separate MediaTek Bluetooth kexts. |
-| Wi-Fi | ⛔ Disabled | MT7902 driver causes sleep/wake instability. |
+| Wi-Fi | ✅  | Tested in Sequoia |
 | AirDrop | ❌ Not working | — |
 | Fingerprint reader | ❌ Unsupported | — |
 | HDMI | ✅ Working | — |
@@ -47,9 +47,6 @@ before the laptop sleeps again. ASUS uses the same embedded-controller wake
 interrupt for both lid movements, so closing the lid can wake macOS before it
 reads the closed position.
 
-Keep **`MT7902WiFi.kext` disabled**. With it enabled, resume can hang and restart
-or shutdown can stall. With it disabled, repeated Deep Idle sleep/wake cycles
-have worked.
 
 ## 🧩 Included projects
 
@@ -101,8 +98,7 @@ each project's instructions when updating its components.
 - **[labrouss](https://github.com/labrouss/S0ixStandby)** — S0ixStandby and DeepIdleInputWake.
 - **[hieplpvip](https://github.com/hieplpvip/AsusSMC)** — AsusSMC.
 - **[MrSenaru](https://github.com/MrSenaru)** — i9-13900H testing.
+- **[jigyanshu-codes](https://github.com/jigyanshu-codes)** — [ASUS-X1504ZA-AlderLake-Hackintosh](https://github.com/jigyanshu-codes/ASUS-X1504ZA-AlderLake-Hackintosh) reference EFI, MT7902 [Wi-Fi](https://github.com/jigyanshu-codes/WTLWireless) and [Bluetooth](https://github.com/jigyanshu-codes/SimpleMtkBtFw) kexts.
 
-See [full credits and driver licenses](docs/CREDITS.md) for the remaining projects,
-references and patch authors.
 
 [License](LICENSE)
