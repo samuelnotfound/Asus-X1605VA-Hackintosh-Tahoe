@@ -99,6 +99,7 @@ each project's instructions when updating its components.
 - **[hieplpvip](https://github.com/hieplpvip/AsusSMC)** — AsusSMC.
 - **[MrSenaru](https://github.com/MrSenaru)** — i9-13900H testing.
 - **[jigyanshu-codes](https://github.com/jigyanshu-codes)** — [ASUS-X1504ZA-AlderLake-Hackintosh](https://github.com/jigyanshu-codes/ASUS-X1504ZA-AlderLake-Hackintosh) reference EFI, MT7902 [Wi-Fi](https://github.com/jigyanshu-codes/WTLWireless) and [Bluetooth](https://github.com/jigyanshu-codes/SimpleMtkBtFw) kexts.
+- **[trungkiengrxer](https://github.com/trungkiengrxer/CASyncFix):** [`CASyncFix`](https://github.com/trungkiengrxer/CASyncFix) & [`SharedCacheWire`](https://github.com/trungkiengrxer/SharedCacheWire) 
 
 
 [License](LICENSE)
