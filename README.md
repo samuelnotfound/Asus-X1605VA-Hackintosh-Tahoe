@@ -33,7 +33,7 @@ drivers, and native ASUS controls in System Settings.
 | Touchpad | ✅ Working | VoodooI2C fork + VoodooI2CHID in APIC mode. |
 | Sleep and wake | ✅ Working | Deep Idle; requires `MT7902WiFi.kext` to remain disabled. |
 | Bluetooth | Drivers included | Separate MediaTek Bluetooth kexts. |
-| Wi-Fi | ✅  | Tested in Sequoia |
+| Wi-Fi | ✅  | Sequoia only |
 | AirDrop | ❌ Not working | — |
 | Fingerprint reader | ❌ Unsupported | — |
 | HDMI | ✅ Working | — |
