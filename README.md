@@ -31,7 +31,7 @@ drivers, and native ASUS controls in System Settings.
 | Intel Iris Xe graphics | ✅ Supported | WhateverXe fork + WhateverXe Graphics **0.4.6**. |
 | Audio and microphone | ✅ Working | Custom AppleALC layout **26** + SimpleHDA. |
 | Touchpad | ✅ Working | VoodooI2C fork + VoodooI2CHID in APIC mode. |
-| Sleep and wake | ✅ Working | Deep Idle; requires `MT7902WiFi.kext` to remain disabled. |
+| Sleep and wake | ✅ Working | Deep Idle |
 | Bluetooth | Drivers included | Separate MediaTek Bluetooth kexts. |
 | Wi-Fi | ✅  | Sequoia only |
 | AirDrop | ❌ Not working | — |
